@@ -1897,7 +1897,7 @@ function draw(){
  if(w)msg=u<l[3]?'Shorter than our shortest. Show-off.':u===l[3]?'Made it, and nobody could do it in fewer.':`Made it in ${u}. It can be done in ${l[3]}.`;
  if(w&&D&&again&&u!==D[0])msg+=` Your first answer, ${D[0]}, is the one we keep.`;
  $('msg').className=w?'win':'';$('msg').textContent=msg;
- $('share').hidden=$('next').hidden=!w;$('again').hidden=!w||u<=l[3];$('un').hidden=$('re').hidden=$('hi').hidden=w;$('un').disabled=u<1;$('re').disabled=u<1;
+ $('share').hidden=$('next').hidden=!w;$('again').hidden=!w;$('again').textContent=u<=l[3]?'Play it again':'Try again for the shortest';$('un').hidden=$('re').hidden=$('hi').hidden=w;$('un').disabled=u<1;$('re').disabled=u<1;
  if(!w)$('text').hidden=true;tick();
  const mon=today-wd(today);$('week').replaceChildren(...[6,5,4,3,2,1,0].map(i=>{const a=mon+i,li=mk('li',a===today?'now':''),b=mk('button',(a===day?'cur ':'')+(S.done[a]?'done':''),li),x=S.done[a],open=a>=FIRST&&(a<=today||PREVIEW);b.append(NAMES[i]);const t=mk('span','',b);t.textContent=x?x[0]<=puzzle(a)[3]?'★ '+x[0]:'✓ '+x[0]:a===today?'today':open?'open':a<FIRST?'':'locked';b.disabled=!open;if(a===day)b.setAttribute('aria-current','true');if(x)b.setAttribute('aria-label',`${NAMES[i]}, solved in ${plural(x[0],'swap')}${x[0]<=puzzle(a)[3]?', the shortest':''}`);b.onclick=()=>go(a);if(a===today)li.insertAdjacentHTML('beforeend',GULL);return li}));
  const all=Object.keys(S.done),k=streak();$('stats').textContent=all.length?`${k?`Streak: ${plural(k,'day')}. `:'No streak right now. '}Best: ${plural(S.best,'day')}. Solved ${all.length}, ${all.filter(a=>S.done[a][0]<=puzzle(+a)[3]).length} by the shortest way.`:'Solve today’s ladder to start a streak.';
